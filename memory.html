@@ -1,0 +1,207 @@
+Super ! 💪
+Colle ce code dans ton fichier memory.html :
+html<!DOCTYPE html>
+<html>
+  <head>
+    <title>Jeu de Memory !</title>
+    <style>
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #1a1a2e;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding: 30px;
+      }
+
+      h1 {
+        color: white;
+        margin-bottom: 10px;
+        font-size: 32px;
+      }
+
+      .info {
+        color: #aaa;
+        margin-bottom: 20px;
+        font-size: 16px;
+      }
+
+      .score {
+        color: #f39c12;
+        font-size: 20px;
+        margin-bottom: 20px;
+        font-weight: bold;
+      }
+
+      .grille {
+        display: grid;
+        grid-template-columns: repeat(4, 100px);
+        gap: 12px;
+        margin-bottom: 25px;
+      }
+
+      .carte {
+        width: 100px;
+        height: 100px;
+        background-color: #16213e;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 40px;
+        cursor: pointer;
+        transition: 0.3s;
+        border: 2px solid #0f3460;
+        user-select: none;
+      }
+
+      .carte:hover {
+        background-color: #0f3460;
+        transform: scale(1.05);
+      }
+
+      .carte.retournee {
+        background-color: white;
+        border-color: #3498db;
+      }
+
+      .carte.trouvee {
+        background-color: #2ecc71;
+        border-color: #27ae60;
+        cursor: default;
+        transform: scale(1.05);
+      }
+
+      .btn-rejouer {
+        padding: 14px 35px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      .btn-rejouer:hover {
+        background-color: #2980b9;
+      }
+
+      .message-victoire {
+        color: #2ecc71;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        min-height: 35px;
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <h1>🃏 Jeu de Memory !</h1>
+    <p class="info">Trouve toutes les paires !</p>
+    <div class="score" id="score">Paires trouvées : 0 / 8</div>
+    <div class="message-victoire" id="message"></div>
+    <div class="grille" id="grille"></div>
+    <button class="btn-rejouer" onclick="initialiser()">
+      🔄 Nouvelle partie
+    </button>
+
+    <script>
+      const emojis = ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼'];
+      let cartes = [];
+      let cartesRetournees = [];
+      let pairestrouvees = 0;
+      let peutCliquer = true;
+
+      function melanges(tableau) {
+        return tableau.sort(() => Math.random() - 0.5);
+      }
+
+      function initialiser() {
+        pairestouvees = 0;
+        pairesRetournees = [];
+        peutCliquer = true;
+        document.getElementById('score').textContent = 'Paires trouvées : 0 / 8';
+        document.getElementById('message').textContent = '';
+
+        // Crée les paires
+        cartes = melanges([...emojis, ...emojis]);
+
+        // Crée la grille
+        const grille = document.getElementById('grille');
+        grille.innerHTML = '';
+
+        cartes.forEach((emoji, index) => {
+          const carte = document.createElement('div');
+          carte.classList.add('carte');
+          carte.dataset.emoji = emoji;
+          carte.dataset.index = index;
+          carte.textContent = '❓';
+          carte.onclick = () => retourner(carte);
+          grille.appendChild(carte);
+        });
+
+        pairestouvees = 0;
+        cartesRetournees = [];
+      }
+
+      function retourner(carte) {
+        if (!peutCliquer) return;
+        if (carte.classList.contains('retournee')) return;
+        if (carte.classList.contains('trouvee')) return;
+
+        carte.classList.add('retournee');
+        carte.textContent = carte.dataset.emoji;
+        cartesRetournees.push(carte);
+
+        if (cartesRetournees.length === 2) {
+          peutCliquer = false;
+          verifier();
+        }
+      }
+
+      function verifier() {
+        const [carte1, carte2] = cartesRetournees;
+
+        if (carte1.dataset.emoji === carte2.dataset.emoji) {
+          // Paire trouvée !
+          carte1.classList.add('trouvee');
+          carte2.classList.add('trouvee');
+          pairestouvees++;
+          document.getElementById('score').textContent = 
+            'Paires trouvées : ' + pairestouvees + ' / 8';
+
+          if (pairestouvees === 8) {
+            document.getElementById('message').textContent = 
+              '🎉 Bravo ! Tu as tout trouvé !';
+          }
+
+          cartesRetournees = [];
+          peutCliquer = true;
+        } else {
+          // Pas une paire
+          setTimeout(() => {
+            carte1.classList.remove('retournee');
+            carte2.classList.remove('retournee');
+            carte1.textContent = '❓';
+            carte2.textContent = '❓';
+            cartesRetournees = [];
+            peutCliquer = true;
+          }, 1000);
+        }
+      }
+
+      initialiser();
+    </script>
+
+  </body>
+</html>

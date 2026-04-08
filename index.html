@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Mon Profil</title>
+    <style>
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f4f8;
+        color: #333;
+        transition: 0.3s;
+      }
+
+      /* MODE SOMBRE */
+      body.sombre {
+        background-color: #1a1a2e;
+        color: white;
+      }
+
+      body.sombre nav {
+        background-color: #16213e;
+      }
+
+      body.sombre .hobbies,
+      body.sombre .contact {
+        background-color: #16213e;
+        color: white;
+      }
+
+      body.sombre .hobbies ul li {
+        border-bottom: 1px solid #333;
+        color: white;
+      }
+
+      nav {
+        background-color: #2c3e50;
+        padding: 15px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      nav .logo {
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      nav ul li a {
+        color: #ccc;
+        text-decoration: none;
+        font-size: 15px;
+      }
+
+      nav ul li a:hover {
+        color: white;
+      }
+
+      /* BOUTON MODE SOMBRE */
+      .btn-sombre {
+        background-color: #f39c12;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .btn-sombre:hover {
+        background-color: #e67e22;
+      }
+
+      .profil {
+        text-align: center;
+        padding: 60px 20px;
+        background-color: #2c3e50;
+        color: white;
+      }
+
+      .profil img {
+        width: 150px;
+        border-radius: 50%;
+        border: 4px solid white;
+        margin-bottom: 20px;
+      }
+
+      .profil h1 {
+        font-size: 36px;
+        margin-bottom: 10px;
+      }
+
+      .profil p {
+        opacity: 0.8;
+        font-size: 18px;
+      }
+
+      .hobbies {
+        max-width: 600px;
+        margin: 40px auto;
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: 0.3s;
+      }
+
+      .hobbies h2 {
+        color: #3498db;
+        margin-bottom: 15px;
+      }
+
+      .hobbies ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .hobbies ul li {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        color: #444;
+      }
+
+      .hobbies ul li:hover {
+        background-color: #f0f4f8;
+        padding-left: 20px;
+        transition: 0.3s;
+      }
+
+      .contact {
+        max-width: 600px;
+        margin: 40px auto;
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: 0.3s;
+      }
+
+      .contact h2 {
+        color: #3498db;
+        margin-bottom: 20px;
+      }
+
+      .contact input,
+      .contact textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 15px;
+      }
+
+      .contact input:focus,
+      .contact textarea:focus {
+        border-color: #3498db;
+        outline: none;
+      }
+
+      .contact textarea {
+        height: 120px;
+        resize: none;
+      }
+
+      .contact button {
+        width: 100%;
+        padding: 14px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      .contact button:hover {
+        background-color: #2980b9;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #888;
+        font-size: 14px;
+        margin-top: 20px;
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <nav>
+      <div class="logo">Jérôme 🌐</div>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="#">Hobbies</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <button class="btn-sombre" onclick="basculerMode()">
+            🌙 Mode sombre
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="profil">
+      <img src="jerome.jpg" alt="Ma photo">
+      <h1>Bonjour, je m'appelle Jérôme !</h1>
+      <p>J'apprends le HTML, CSS et JavaScript !</p>
+    </div>
+
+    <div class="hobbies">
+      <h2>Mes hobbies</h2>
+      <ul>
+        <li>🎵 La musique</li>
+        <li>🍳 La cuisine</li>
+        <li>💻 La programmation</li>
+      </ul>
+    </div>
+
+    <div class="contact">
+      <h2>📩 Contactez-moi</h2>
+      <input type="text" placeholder="Votre nom">
+      <input type="email" placeholder="Votre email">
+      <textarea placeholder="Votre message..."></textarea>
+      <button onclick="envoyerMessage()">
+        Envoyer le message
+      </button>
+    </div>
+
+    <footer>
+      <p>© 2026 par Jérôme — Fait avec ❤️ en HTML, CSS & JavaScript</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      function basculerMode() {
+        document.body.classList.toggle('sombre');
+        const btn = document.querySelector('.btn-sombre');
+        if (document.body.classList.contains('sombre')) {
+          btn.textContent = '☀️ Mode clair';
+        } else {
+          btn.textContent = '🌙 Mode sombre';
+        }
+      }
+      function envoyerMessage() {
+  const nom = document.querySelector('input[type="text"]').value;
+  const email = document.querySelector('input[type="email"]').value;
+  const message = document.querySelector('textarea').value;
+
+  if (nom === '' || email === '' || message === '') {
+    alert('⚠️ Veuillez remplir tous les champs !');
+  } else {
+    alert('✅ Merci ' + nom + ' ! Votre message a bien été envoyé ! 😊');
+  }
+}
+    </script>
+
+  </body>
+</html>
